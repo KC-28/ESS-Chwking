@@ -52,3 +52,8 @@ The initial Branch Manager / Admin account is `admin` with password `admin123`. 
 DTR values are entered by an authorized Admin after reading the physical logbook. The application does not connect to a time clock or biometric device. Planned hours are for scheduling visibility and do not calculate salary or payroll. There is no payroll approval/payment, integration with an external HR/payroll service, public internet hosting, or separate native mobile app.
 
 This starter does not yet include a password-change screen or comprehensive audit history; establish local operating procedures for account changes before using it as the branch's system of record.
+
+## Contributors
+
+- **KC-28** – System development and repository setup
+- **Jhann Clevill O. Kuan (`jhannclevillkuan`)** – Project documentation and review support
