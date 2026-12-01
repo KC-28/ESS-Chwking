@@ -226,7 +226,7 @@ def dashboard():
     db, today = get_db(), date.today().isoformat()
     counts = {"employees": db.execute("SELECT COUNT(*) FROM employees WHERE status='Active'").fetchone()[0], "today": db.execute("SELECT COUNT(*) FROM schedules WHERE schedule_date=? AND shift_type NOT IN ('Rest Day','Approved Leave')", (today,)).fetchone()[0], "requests": db.execute("SELECT COUNT(*) FROM requests WHERE status='Pending'").fetchone()[0]}
     rows = db.execute("SELECT s.*,e.full_name,e.position FROM schedules s JOIN employees e ON e.id=s.employee_id WHERE schedule_date=? ORDER BY start_time,e.full_name", (today,)).fetchall()
-    return render_template("dashboard.html", counts=counts, today=today, schedules=rows)
+    return render_template("dashboard.html", counts=counts, today=today, schedules=rows, shift_hours=dtr_hours)
 
 
 @app.route("/employees")
