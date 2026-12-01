@@ -473,6 +473,8 @@ def save_daily_dtr():
                     datetime.strptime(value, "%H:%M")
             if time_in and time_out and time_in == time_out:
                 raise ValueError("Time in and time out cannot be the same.")
+            if not time_in and not time_out:
+                continue  # nothing transcribed for this member; do not create an empty DTR record
             db.execute("""
                 INSERT INTO dtr_entries(employee_id,work_date,time_in,time_out,entered_by)
                 VALUES(?,?,?,?,?)
@@ -482,6 +484,9 @@ def save_daily_dtr():
                     entered_by=excluded.entered_by
             """, (employee_id, work_date, time_in, time_out, session["user_name"]))
             saved += 1
+        if not saved:
+            flash("Enter a time in or time out for at least one member before saving.", "warning")
+            return redirect(url_for("dtr", day=work_date))
         db.commit()
         flash(f"DTR records saved for {saved} scheduled members on {work_date}.", "success")
     except ValueError as exc:
