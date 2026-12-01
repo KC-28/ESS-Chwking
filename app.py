@@ -34,6 +34,8 @@ else:
         secret_file.write(secret_key)
 app.config.update(SECRET_KEY=secret_key, DATABASE=DATABASE)
 SHIFTS = {"Morning": ("06:00", "14:00"), "Afternoon": ("14:00", "22:00"), "Closing": ("16:00", "00:00"), "Rest Day": (None, None)}
+LABELS = {"Internal": "Kitchen", "External": "Dining", "Morning": "Opening", "Afternoon": "Mid"}
+app.add_template_filter(lambda value: LABELS.get(value, value), "label")
 
 
 def hash_password(password):
@@ -245,7 +247,7 @@ def add_employee():
         username, password = clean(request.form.get("username")), request.form.get("password", "")
         team_type = request.form.get("team_type", "")
         if not name or not position or not username or len(password) < 8 or team_type not in ("Internal", "External"):
-            flash("Enter the employee details, choose Internal or External, and use a password of at least 8 characters.", "danger")
+            flash("Enter the employee details, choose Dining or Kitchen, and use a password of at least 8 characters.", "danger")
         else:
             try:
                 get_db().execute("INSERT INTO employees(full_name,position,team_type,contact,status,username,password_hash) VALUES(?,?,?,?,?,?,?)", (name, position, team_type, clean(request.form.get("contact")), request.form.get("status", "Active"), username, hash_password(password)))
@@ -266,7 +268,7 @@ def edit_employee(employee_id):
             password = request.form.get("password", "")
             team_type = request.form.get("team_type", "")
             if not username: raise ValueError("A username is required.")
-            if team_type not in ("Internal", "External"): raise ValueError("Choose Internal or External.")
+            if team_type not in ("Internal", "External"): raise ValueError("Choose Dining or Kitchen.")
             if password and len(password) < 8: raise ValueError("A new password must be at least 8 characters.")
             params = [clean(request.form.get("full_name")), clean(request.form.get("position")), team_type, clean(request.form.get("contact")), request.form.get("status", "Active"), username]
             if password:
@@ -607,7 +609,7 @@ def decide_request(request_id):
             if status == "Approved" and req["request_type"] == "Leave":
                 message = "Leave approved. The employee is removed from the roster and DTR team for the requested dates."
             elif status == "Approved" and req["request_type"] == "Shift change":
-                message = f"Shift change approved. The schedule now shows {req['requested_shift']} for the requested dates."
+                message = f"Shift change approved. The schedule now shows {LABELS.get(req['requested_shift'], req['requested_shift'])} for the requested dates."
             flash(message, "success")
         except (sqlite3.Error, ValueError):
             db.rollback()
