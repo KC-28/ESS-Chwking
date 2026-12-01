@@ -265,6 +265,7 @@ def edit_employee(employee_id):
             username = clean(request.form.get("username"))
             password = request.form.get("password", "")
             team_type = request.form.get("team_type", "")
+            if not clean(request.form.get("full_name")) or not clean(request.form.get("position")): raise ValueError("Enter the employee's full name and position.")
             if not username: raise ValueError("A username is required.")
             if team_type not in ("Internal", "External"): raise ValueError("Choose Internal or External.")
             if password and len(password) < 8: raise ValueError("A new password must be at least 8 characters.")
