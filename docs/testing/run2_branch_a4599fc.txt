@@ -1,0 +1,82 @@
+TC-01: PASS
+    [ok] day shift 9.0h
+    [ok] overnight branch 8.0h
+    [ok] one-minute boundary 0.02h
+    [ok] missing time-in returns 0.0 (exception branch)
+TC-02: PASS
+    [ok] ISO date valid
+    [ok] impossible date invalid
+    [ok] wrong format invalid
+    [ok] None invalid
+TC-03: PASS
+    [ok] Rest Day clears times
+    [ok] blank times use Morning preset
+    [ok] Closing preset 16:00-00:00
+    [ok] invalid hour raises ValueError
+TC-04: PASS
+    [ok] 12h shift accepted
+    [ok] 12h01m shift rejected
+TC-05: PASS
+    [ok] admin lands on Overview
+    [ok] active employee lands on My workspace
+    [ok] employee blocked from admin page
+    [ok] wrong password rejected
+    [ok] inactive employee rejected
+    [ok] anonymous user redirected to sign in
+TC-06: PASS
+    [ok] 7-char password rejected
+    [ok] 8-char password accepted
+    [ok] duplicate username rejected
+    [ok] missing team type rejected
+TC-07: PASS
+    [ok] second shift same day rejected
+    [ok] inactive employee cannot be scheduled
+TC-08: PASS
+    [ok] blank employee-days filled to 7 entries
+    [ok] exactly one rest day each
+    [ok] manager-entered Monday Closing preserved
+    [ok] fully-booked employee reported as conflict, not overwritten
+    [ok] inactive employee not rotated
+TC-09: PASS
+    [ok] all scheduled members saved
+    [ok] same IN/OUT rejects whole batch (rolled back)
+    [ok] rest-day members excluded from roster
+TC-10: PASS
+    [ok] duplicate DTR date rejected
+    [ok] one-off entry saved with logbook source
+    [ok] correction saved
+    [ok] filter shows overnight total 8.00 h
+    [ok] source recorded as physical logbook
+TC-11: PASS
+    [ok] leave submitted
+    [ok] leave approved message
+    [ok] both dates become Approved Leave
+    [ok] on-leave employee excluded from DTR roster
+    [ok] end before start rejected
+TC-12: PASS
+    [ok] shift change without requested shift rejected
+    [ok] approved shift change applies Closing 16:00-00:00
+    [ok] second decision blocked
+    [ok] other employee cannot withdraw
+    [ok] owner withdraws pending request
+TC-13: PASS
+    [ok] only selected month listed
+    [ok] monthly total 8.00 h shown
+    [ok] invalid month falls back with warning
+TC-14: PASS
+    [ok] backup named by ISO year/week
+    [ok] second run same week skipped
+    [ok] only 12 most recent backups kept
+TC-15: PASS
+    [ok] custom 06:00-10:00 shift saved for a member with no shift today
+    [ok] Overview shows 4 hrs for 06:00-10:00 (actual: ['4 hrs'])
+TC-16: PASS
+    [ok] no empty DTR records created when nothing was entered (created 0)
+TC-17: PASS
+    [ok] missing time shown as a dash, not "None"
+TC-18: PASS
+    [ok] blank name/position rejected
+    [ok] weekly schedule still loads (HTTP 200)
+TC-19: FAIL
+    [XX] build_windows.bat entry script desktop_launcher.py exists in repository
+run2: 18/19 passed

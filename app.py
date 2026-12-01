@@ -228,7 +228,7 @@ def dashboard():
     db, today = get_db(), date.today().isoformat()
     counts = {"employees": db.execute("SELECT COUNT(*) FROM employees WHERE status='Active'").fetchone()[0], "today": db.execute("SELECT COUNT(*) FROM schedules WHERE schedule_date=? AND shift_type NOT IN ('Rest Day','Approved Leave')", (today,)).fetchone()[0], "requests": db.execute("SELECT COUNT(*) FROM requests WHERE status='Pending'").fetchone()[0]}
     rows = db.execute("SELECT s.*,e.full_name,e.position FROM schedules s JOIN employees e ON e.id=s.employee_id WHERE schedule_date=? ORDER BY start_time,e.full_name", (today,)).fetchall()
-    return render_template("dashboard.html", counts=counts, today=today, schedules=rows)
+    return render_template("dashboard.html", counts=counts, today=today, schedules=rows, shift_hours=dtr_hours)
 
 
 @app.route("/employees")
@@ -267,6 +267,7 @@ def edit_employee(employee_id):
             username = clean(request.form.get("username"))
             password = request.form.get("password", "")
             team_type = request.form.get("team_type", "")
+            if not clean(request.form.get("full_name")) or not clean(request.form.get("position")): raise ValueError("Enter the employee's full name and position.")
             if not username: raise ValueError("A username is required.")
             if team_type not in ("Internal", "External"): raise ValueError("Choose Dining or Kitchen.")
             if password and len(password) < 8: raise ValueError("A new password must be at least 8 characters.")
@@ -475,6 +476,8 @@ def save_daily_dtr():
                     datetime.strptime(value, "%H:%M")
             if time_in and time_out and time_in == time_out:
                 raise ValueError("Time in and time out cannot be the same.")
+            if not time_in and not time_out:
+                continue  # nothing transcribed for this member; do not create an empty DTR record
             db.execute("""
                 INSERT INTO dtr_entries(employee_id,work_date,time_in,time_out,entered_by)
                 VALUES(?,?,?,?,?)
@@ -484,6 +487,9 @@ def save_daily_dtr():
                     entered_by=excluded.entered_by
             """, (employee_id, work_date, time_in, time_out, session["user_name"]))
             saved += 1
+        if not saved:
+            flash("Enter a time in or time out for at least one member before saving.", "warning")
+            return redirect(url_for("dtr", day=work_date))
         db.commit()
         flash(f"DTR records saved for {saved} scheduled members on {work_date}.", "success")
     except ValueError as exc:

@@ -1,0 +1,6 @@
+coverage.py 7.18.0, branch coverage on, measured on app.py while running docs/testing/run_tests.py
+
+Run 1  main @ 9cdea76            statements 442/520 (85.0%)   branches 124/172 (72.1%)
+Run 2  branch @ a4599fc (fixes)  statements 443/526 (84.2%)   branches 125/178 (70.2%)
+
+Environment: Linux container, Python 3.13, Flask 3.1.3, Flask test client, temporary SQLite database.

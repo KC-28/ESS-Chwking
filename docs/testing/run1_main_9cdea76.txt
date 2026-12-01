@@ -1,0 +1,118 @@
+[2026-12-01 02:22:18,097] ERROR in app: Exception on /schedules [GET]
+Traceback (most recent call last):
+  File "/tmp/claude-0/venv/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/tmp/claude-0/venv/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/tmp/claude-0/venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/tmp/claude-0/venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/tmp/tmpj387jz_x/app.py", line 147, in wrapped
+    return view(*args, **kwargs)
+  File "/tmp/tmpj387jz_x/app.py", line 305, in schedules
+    return render_template("schedules.html", days=by_day, start=start, end=end, week=start.isoformat(), employees=employees, totals=hours)
+  File "/tmp/claude-0/venv/lib/python3.13/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/tmp/claude-0/venv/lib/python3.13/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+  File "/tmp/claude-0/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/venv/lib/python3.13/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/tmp/tmpj387jz_x/templates/schedules.html", line 1, in top-level template code
+    {% extends 'base.html' %}
+  File "/tmp/tmpj387jz_x/templates/base.html", line 3, in top-level template code
+    <main class="shell {% if not session.get('user_id') %}auth-shell{% endif %}">{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="notice {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main><footer class="footer">Local branch workspace <span>·</span> SM Chowking Butuan <span>·</span> {{ current_year }}</footer><script>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmpj387jz_x/templates/schedules.html", line 24, in block 'content'
+    <span class="member-avatar {{ s.team_type|lower }}">{{ s.full_name.split()[0][0]|upper }}{{ s.full_name.split()[-1][0]|upper if s.full_name.split()|length > 1 else '' }}</span>
+    ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/venv/lib/python3.13/site-packages/jinja2/environment.py", line 471, in getitem
+    return obj[argument]
+           ~~~^^^^^^^^^^
+jinja2.exceptions.UndefinedError: list object has no element 0
+TC-01: PASS
+    [ok] day shift 9.0h
+    [ok] overnight branch 8.0h
+    [ok] one-minute boundary 0.02h
+    [ok] missing time-in returns 0.0 (exception branch)
+TC-02: PASS
+    [ok] ISO date valid
+    [ok] impossible date invalid
+    [ok] wrong format invalid
+    [ok] None invalid
+TC-03: PASS
+    [ok] Rest Day clears times
+    [ok] blank times use Morning preset
+    [ok] Closing preset 16:00-00:00
+    [ok] invalid hour raises ValueError
+TC-04: PASS
+    [ok] 12h shift accepted
+    [ok] 12h01m shift rejected
+TC-05: PASS
+    [ok] admin lands on Overview
+    [ok] active employee lands on My workspace
+    [ok] employee blocked from admin page
+    [ok] wrong password rejected
+    [ok] inactive employee rejected
+    [ok] anonymous user redirected to sign in
+TC-06: PASS
+    [ok] 7-char password rejected
+    [ok] 8-char password accepted
+    [ok] duplicate username rejected
+    [ok] missing team type rejected
+TC-07: PASS
+    [ok] second shift same day rejected
+    [ok] inactive employee cannot be scheduled
+TC-08: PASS
+    [ok] blank employee-days filled to 7 entries
+    [ok] exactly one rest day each
+    [ok] manager-entered Monday Closing preserved
+    [ok] fully-booked employee reported as conflict, not overwritten
+    [ok] inactive employee not rotated
+TC-09: PASS
+    [ok] all scheduled members saved
+    [ok] same IN/OUT rejects whole batch (rolled back)
+    [ok] rest-day members excluded from roster
+TC-10: PASS
+    [ok] duplicate DTR date rejected
+    [ok] one-off entry saved with logbook source
+    [ok] correction saved
+    [ok] filter shows overnight total 8.00 h
+    [ok] source recorded as physical logbook
+TC-11: PASS
+    [ok] leave submitted
+    [ok] leave approved message
+    [ok] both dates become Approved Leave
+    [ok] on-leave employee excluded from DTR roster
+    [ok] end before start rejected
+TC-12: PASS
+    [ok] shift change without requested shift rejected
+    [ok] approved shift change applies Closing 16:00-00:00
+    [ok] second decision blocked
+    [ok] other employee cannot withdraw
+    [ok] owner withdraws pending request
+TC-13: PASS
+    [ok] only selected month listed
+    [ok] monthly total 8.00 h shown
+    [ok] invalid month falls back with warning
+TC-14: PASS
+    [ok] backup named by ISO year/week
+    [ok] second run same week skipped
+    [ok] only 12 most recent backups kept
+TC-15: FAIL
+    [ok] custom 06:00-10:00 shift saved for a member with no shift today
+    [XX] Overview shows 4 hrs for 06:00-10:00 (actual: ['8 hrs'])
+TC-16: FAIL
+    [XX] no empty DTR records created when nothing was entered (created 3)
+TC-17: FAIL
+    [XX] missing time shown as a dash, not "None"
+TC-18: FAIL
+    [XX] blank name/position rejected
+    [XX] weekly schedule still loads (HTTP 500)
+TC-19: FAIL
+    [XX] build_windows.bat entry script desktop_launcher.py exists in repository
+run1: 14/19 passed
