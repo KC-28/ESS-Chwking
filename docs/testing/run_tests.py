@@ -39,7 +39,7 @@ check('TC-03', ok, 'invalid hour raises ValueError')
 r = add('Seven Pw','Cook','Internal','sevenpw','1234567'); check('TC-06', b'at least 8 characters' in r.data and not q("SELECT 1 FROM employees WHERE username='sevenpw'"), '7-char password rejected')
 r = add('Ana Cruz','Cook','Internal','ana','12345678'); check('TC-06', b'sign-in created' in r.data, '8-char password accepted')
 r = add('Ana Two','Cook','Internal','ana','12345678'); check('TC-06', b'already in use' in r.data, 'duplicate username rejected')
-r = adm.post('/employees/add', data={'full_name':'No Team','position':'Cook','team_type':'','username':'noteam','password':'12345678'}, follow_redirects=True); check('TC-06', b'choose Internal or External' in r.data, 'missing team type rejected')
+r = adm.post('/employees/add', data={'full_name':'No Team','position':'Cook','team_type':'','username':'noteam','password':'12345678'}, follow_redirects=True); check('TC-06', b'choose Dining or Kitchen' in r.data, 'missing team type rejected')
 add('Ben Diaz','Service Crew','External','ben'); add('Cora Uy','Dining Crew','External','cora'); add('Dan Inactive','Cook','Internal','dan',status='Inactive')
 ids = {r['username']:r['id'] for r in q("SELECT id,username FROM employees")}
 # ---------- TC-05 sign-in roles (integration, EP)
