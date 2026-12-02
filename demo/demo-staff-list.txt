@@ -1,0 +1,54 @@
+SM Chowking Team Desk - DEMO DATA (fictional staff for the presentation)
+
+Admin login:      admin / admin123
+Every employee:   password Chowking2026
+
+DINING (20)
+   1. Angelica Reyes       Cashier              username: angelica.reyes
+   2. Joy Bautista         Cashier              username: joy.bautista
+   3. Kristine Mendoza     Cashier              username: kristine.mendoza
+   4. Maria Santos         Cashier              username: maria.santos
+   5. Rhea Villanueva      Cashier              username: rhea.villanueva
+   6. Mae Fernandez        Dining Crew          username: mae.fernandez
+   7. Ronald Cruz          Dining Crew          username: ronald.cruz
+   8. Shiela Morales       Dining Crew          username: shiela.morales
+   9. Carlo Ramos          Service Crew         username: carlo.ramos
+  10. Jerome Aquino        Service Crew         username: jerome.aquino
+  11. Jessa Flores         Service Crew         username: jessa.flores
+  12. John Paul Garcia     Service Crew         username: john.garcia
+  13. Kenneth Torres       Service Crew         username: kenneth.torres
+  14. Mark Dela Cruz       Service Crew         username: mark.delacruz
+  15. Princess Navarro     Service Crew         username: princess.navarro
+  16. Rowena Castillo      Service Crew         username: rowena.castillo
+  17. Arnel Manalo         Shift Leader         username: arnel.manalo
+  18. Grace Villareal      Shift Leader         username: grace.villareal
+  19. Nelia Domingo        Utility / Cleaning   username: nelia.domingo
+  20. Ramil Salazar        Utility / Cleaning   username: ramil.salazar
+
+KITCHEN (20)
+   1. Dennis Javier        Cook                 username: dennis.javier
+   2. Edgar Tan            Cook                 username: edgar.tan
+   3. Jayson Rivera        Cook                 username: jayson.rivera
+   4. Michael Ocampo       Cook                 username: michael.ocampo
+   5. Roberto Lim          Cook                 username: roberto.lim
+   6. Rogelio Uy           Cook                 username: rogelio.uy
+   7. Joel Tolentino       Dishwasher           username: joel.tolentino
+   8. Lovely Pascual       Dishwasher           username: lovely.pascual
+   9. Marlon Pineda        Dishwasher           username: marlon.pineda
+  10. Renato Sison         Dishwasher           username: renato.sison
+  11. Analyn Cabrera       Food Prep            username: analyn.cabrera
+  12. April Gonzales       Food Prep            username: april.gonzales
+  13. Bryan Esguerra       Food Prep            username: bryan.esguerra
+  14. Allan Soriano        Kitchen Crew         username: allan.soriano
+  15. Cherry Mercado       Kitchen Crew         username: cherry.mercado
+  16. Christian Lopez      Kitchen Crew         username: christian.lopez
+  17. Jomar Padilla        Kitchen Crew         username: jomar.padilla
+  18. Junrey Abad          Kitchen Crew         username: junrey.abad
+  19. Liza Valdez          Kitchen Crew         username: liza.valdez
+  20. Rodel Gutierrez      Kitchen Crew         username: rodel.gutierrez
+
+What is already in the demo:
+  - Schedules for last week (Nov 23-29) and this week (Nov 30 - Dec 6)
+  - DTR time in/out up to Dec 2; Dec 3 is blank so you can show the IN/OUT buttons live
+  - Next week (Dec 7-13) is empty so you can show 'Auto-rotate week' live
+  - 4 pending requests to approve live, plus 3 already decided
